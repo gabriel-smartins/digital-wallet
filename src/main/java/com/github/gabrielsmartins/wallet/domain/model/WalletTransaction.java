@@ -14,7 +14,7 @@ public class WalletTransaction {
 
     private WalletTransactionsId id;
     private WalletId walletId;
-    private UUID relatedWalletId;
+    private WalletId relatedWalletId;
 
 
     private TransactionType type;
@@ -27,7 +27,7 @@ public class WalletTransaction {
     }
 
     public WalletTransaction(WalletTransactionsId id, WalletId walletId,
-                             UUID relatedWalletId, TransactionType type,
+                             WalletId relatedWalletId, TransactionType type,
                              BigDecimal amount, BigDecimal balanceAfter, LocalDateTime createdAt) {
         this.id = id;
         this.relatedWalletId = relatedWalletId;

@@ -1,11 +1,8 @@
 package com.github.gabrielsmartins.wallet.infrastructure.persistence.mapper;
 
 import com.github.gabrielsmartins.wallet.domain.model.User;
-import com.github.gabrielsmartins.wallet.domain.model.Wallet;
 import com.github.gabrielsmartins.wallet.domain.valueObject.UserId;
-import com.github.gabrielsmartins.wallet.domain.valueObject.WalletId;
 import com.github.gabrielsmartins.wallet.infrastructure.persistence.entity.UserEntity;
-import com.github.gabrielsmartins.wallet.infrastructure.persistence.entity.WalletEntity;
 
 public class UserMapper {
 

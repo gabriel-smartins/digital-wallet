@@ -1,8 +1,6 @@
 package com.github.gabrielsmartins.wallet.infrastructure.persistence.entity;
 
 import com.github.gabrielsmartins.wallet.domain.enums.TransactionType;
-import com.github.gabrielsmartins.wallet.domain.valueObject.WalletId;
-import com.github.gabrielsmartins.wallet.domain.valueObject.WalletTransactionsId;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;

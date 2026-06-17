@@ -17,4 +17,12 @@ public class User {
     private String email;
     private String password;
     private LocalDateTime createdAt;
+
+    public User(String name, String email, String password) {
+        this.id = new UserId();
+        this.name = name;
+        this.email = email;
+        this.password = password;
+        this.createdAt = LocalDateTime.now();
+    }
 }

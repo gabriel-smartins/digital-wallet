@@ -20,7 +20,7 @@ public class GetWalletBalanceUseCase {
     @Transactional(readOnly = true)
     public BalanceOutput execute(WalletId id) {
 
-        Wallet wallet = walletRepository.findByIdWithMock(id)
+        Wallet wallet = walletRepository.findByIdWithLock(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Carteira: " + id.id() + "não encontrada."));
 
         return BalanceOutput.from(wallet);

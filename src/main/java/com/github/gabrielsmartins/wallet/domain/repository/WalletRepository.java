@@ -14,5 +14,5 @@ public interface WalletRepository {
 
     Optional<Wallet> findByUserId(UserId userId);
 
-    Optional<Wallet> findByIdWithMock(WalletId id);
+    Optional<Wallet> findByIdWithLock(WalletId id);
 }

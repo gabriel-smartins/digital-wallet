@@ -37,4 +37,26 @@ public class WalletTransaction {
         this.balanceAfter = balanceAfter;
         this.createdAt = createdAt;
     }
+
+    public WalletTransaction(WalletId walletId,
+                             TransactionType type, BigDecimal amount,
+                             BigDecimal balanceAfter) {
+        this.id = new WalletTransactionsId();
+        this.walletId = walletId;
+        this.type = type;
+        this.amount = amount;
+        this.balanceAfter = balanceAfter;
+        this.createdAt = LocalDateTime.now();
+    }
+
+    public WalletTransaction(WalletId walletId, WalletId relatedWalletId,
+                             TransactionType type, BigDecimal amount, BigDecimal balanceAfter) {
+        this.id = new WalletTransactionsId();
+        this.walletId = walletId;
+        this.relatedWalletId = relatedWalletId;
+        this.type = type;
+        this.amount = amount;
+        this.balanceAfter = balanceAfter;
+        this.createdAt = LocalDateTime.now();
+    }
 }

@@ -32,4 +32,10 @@ public class UserRepositoryAdapter implements UserRepository {
         return userJpaRepository.findById(id.id())
                 .map(UserMapper::toDomain);
     }
+
+    @Override
+    public Optional<User> findByEmail(String email) {
+        return userJpaRepository.findByEmail(email)
+                .map(UserMapper::toDomain);
+    }
 }

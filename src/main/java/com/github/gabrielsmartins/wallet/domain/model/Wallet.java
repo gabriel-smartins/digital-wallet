@@ -23,7 +23,7 @@ public class Wallet {
         this.id = new WalletId();
         this.userId = userId;
         this.balance = BigDecimal.ZERO.setScale(2, RoundingMode.HALF_EVEN);
-        this.version = 0L;
+        this.version = null;
         this.createdAt = LocalDateTime.now();
     }
 

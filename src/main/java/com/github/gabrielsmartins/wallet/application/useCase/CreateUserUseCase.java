@@ -2,6 +2,7 @@ package com.github.gabrielsmartins.wallet.application.useCase;
 
 import com.github.gabrielsmartins.wallet.application.input.CreateUserInput;
 import com.github.gabrielsmartins.wallet.application.output.UserOutput;
+import com.github.gabrielsmartins.wallet.domain.exception.EmailAlreadyInUseException;
 import com.github.gabrielsmartins.wallet.domain.model.User;
 import com.github.gabrielsmartins.wallet.domain.model.Wallet;
 import com.github.gabrielsmartins.wallet.domain.repository.UserRepository;
@@ -21,14 +22,18 @@ public class CreateUserUseCase {
     }
 
     @Transactional
-    public UserOutput execute(CreateUserInput input) {
+    public void execute(CreateUserInput input) {
+
+        var userExists = userRepository.findByEmail(input.email());
+
+        if (userExists.isPresent()) {
+            throw new EmailAlreadyInUseException(input.email());
+        }
 
         User user = new User(input.name(), input.email(), input.password());
         user = userRepository.save(user);
 
         Wallet wallet = new Wallet(user.getId());
         walletRepository.save(wallet);
-
-        return UserOutput.from(user);
     }
 }

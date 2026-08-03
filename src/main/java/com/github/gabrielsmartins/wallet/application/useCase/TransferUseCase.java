@@ -8,6 +8,8 @@ import com.github.gabrielsmartins.wallet.domain.model.WalletTransaction;
 import com.github.gabrielsmartins.wallet.domain.repository.WalletRepository;
 import com.github.gabrielsmartins.wallet.domain.repository.WalletTransactionRepository;
 import com.github.gabrielsmartins.wallet.domain.valueObject.WalletId;
+import com.github.gabrielsmartins.wallet.infrastructure.messaging.TransferCompletedEvent;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,9 +21,13 @@ public class TransferUseCase {
     private final WalletRepository walletRepository;
     private final WalletTransactionRepository walletTransactionRepository;
 
-    public TransferUseCase(WalletRepository walletRepository, WalletTransactionRepository walletTransactionRepository) {
+    private final ApplicationEventPublisher eventPublisher;
+
+    public TransferUseCase(WalletRepository walletRepository, WalletTransactionRepository walletTransactionRepository,
+                           ApplicationEventPublisher eventPublisher) {
         this.walletRepository = walletRepository;
         this.walletTransactionRepository = walletTransactionRepository;
+        this.eventPublisher = eventPublisher;
     }
 
     @Transactional
@@ -66,5 +72,12 @@ public class TransferUseCase {
                 TransactionType.TRANSFER_IN, amount, recipientWallet.getBalance());
 
         walletTransactionRepository.save(recipientTransaction);
+
+        eventPublisher.publishEvent(new TransferCompletedEvent(
+                payerTransaction.getId().id(),
+                payerWallet.getUserId().id(),
+                recipientWallet.getUserId().id(),
+                amount
+        ));
     }
 }

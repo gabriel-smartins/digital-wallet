@@ -16,7 +16,7 @@ public class Wallet {
     private final WalletId id;
     private final UserId userId;
     private BigDecimal balance;
-    private final Long version;
+    private Long version;
     private final LocalDateTime createdAt;
 
     public Wallet(UserId userId) {
